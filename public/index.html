@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Live Whiteboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div id="topbar">
+    <div id="brand">
+      <span id="dot"></span>
+      <span id="brandName">Live Whiteboard</span>
+    </div>
+
+    <div id="roomInfo">
+      <span id="roomLabel">Room: <b id="roomId">main</b></span>
+      <button id="copyLink" class="chip-btn">Copy invite link</button>
+    </div>
+
+    <div id="usersArea">
+      <div id="avatars"></div>
+      <span id="userCount">1 online</span>
+    </div>
+  </div>
+
+  <canvas id="board"></canvas>
+  <div id="cursorLayer"></div>
+
+  <div id="toolbar">
+    <div class="tool-group" id="colorSwatches"></div>
+
+    <input type="color" id="colorPicker" value="#14161B" title="Custom color">
+
+    <div class="tool-group">
+      <button class="tool-btn active" id="penTool" title="Pen">✎</button>
+      <button class="tool-btn" id="eraserTool" title="Eraser">▭</button>
+    </div>
+
+    <div class="tool-group size-group">
+      <input type="range" id="sizeSlider" min="2" max="28" value="5">
+      <span id="sizeLabel">5px</span>
+    </div>
+
+    <button id="clearBtn" class="tool-btn danger" title="Clear board">Clear</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
